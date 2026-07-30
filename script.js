@@ -1,0 +1,98 @@
+const dataSiswa = [
+  {
+    nama: "Budi Santoso",
+    kelas: "Kelas Reguler Pagi",
+    nilai: 93,
+  },
+  {
+    nama: "Siti Rahma",
+    kelas: "Kelas Karyawan Malam",
+    nilai: 89,
+  },
+  {
+    nama: "Andi Pratama",
+    kelas: "Kelas Internasional",
+    nilai: 86,
+  },
+  {
+    nama: "Dewi Lestari",
+    kelas: "Kelas Akselerasi",
+    nilai: 90,
+  },
+  {
+    nama: "Reza Rahadian",
+    kelas: "Kelas Online Interaktif",
+    nilai: 98,
+  },
+  {
+    nama: "Maya Sofía",
+    kelas: "Kelas Keterampilan Masak",
+    nilai: 97,
+  },
+  {
+    nama: "Rina Melati",
+    kelas: "Kelas Musik Akustik",
+    nilai: 89,
+  },
+  {
+    nama: "Doni Setiawan",
+    kelas: "Kelas Bahasa Mandarin",
+    nilai: 95,
+  },
+  {
+    nama: "Joko Anwar",
+    kelas: "Kelas Coding Dasar",
+    nilai: 86,
+  },
+  {
+    nama: "Ani Yudhoyono",
+    kelas: "Kelas Yoga Pemula",
+    nilai: 97,
+  },
+];
+
+function filterData() {
+  const filter = document.getElementById("input").value.toLowerCase();
+
+  const filterSiswa = dataSiswa.filter((siswa) =>
+    siswa.nama.toLowerCase().includes(filter),
+  );
+
+  const tabel = filterSiswa
+    .map((siswa, index) => {
+      return `
+    <tr>
+        <th scope="row">${index + 1}</th>
+        <td>${siswa.nama}</td>
+        <td>${siswa.kelas}</td>
+        <td>${siswa.nilai}</td>
+    </tr>`;
+    })
+    .join("");
+
+  document.getElementById("tampilData").innerHTML = tabel;
+
+  if (filterSiswa.length > 0) {
+    const nilaiTotal = filterSiswa.reduce((sum, siswa) => sum + siswa.nilai, 0);
+
+    const rataNilai = nilaiTotal / filterSiswa.length;
+
+    document.getElementById("totalNilai").innerHTML = `
+    <button
+        type="button"
+        class="btn text-light"
+        style="background-color: #2c3947">
+        ${rataNilai.toFixed(2)}  
+    </button>`;
+  } else {
+    document.getElementById("tampilData").innerHTML =
+      `<tr><td colspan="4" style="text-align:center;">Siswa tidak ditemukan</td></tr>`;
+    document.getElementById("totalNilai").innerHTML = `<button
+        type="button"
+        class="btn text-light"
+        style="background-color: #2c3947">
+        0
+    </button>`;
+  }
+}
+filterData();
